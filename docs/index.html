@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reachability Guard — access & downloads</title>
+<style>
+  :root{--bg:#0f1216;--panel:#171b21;--panel2:#1e242c;--line:#2a323c;--text:#e6e9ee;
+    --muted:#9aa4b2;--accent:#5b9dff;--ok:#7bd88f;--mono:ui-monospace,Menlo,Consolas,monospace;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 20px 90px}
+  h1{font-size:28px;margin:0 0 6px}
+  h2{font-size:19px;margin:34px 0 12px}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 8px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--accent)}
+  code,pre{font-family:var(--mono)}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+    overflow-x:auto;font-size:13.5px;color:#cfe0ff;margin:8px 0}
+  code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:13.5px}
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .dl a{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+    padding:12px 14px;font-weight:600}
+  .dl a:hover{border-color:var(--accent);text-decoration:none}
+  .dl .plat{color:var(--muted);font-weight:400;font-size:13px;display:block;margin-top:2px}
+  .cta{background:linear-gradient(180deg,#1b2530,#171b21);border:1px solid rgba(91,157,255,.35)}
+  .btn{display:inline-block;background:var(--accent);color:#08111f;font-weight:700;
+    padding:11px 20px;border-radius:9px;margin-top:6px}
+  .btn:hover{filter:brightness(1.08);text-decoration:none}
+  .muted{color:var(--muted)}
+  .note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:12px 0}
+  footer{color:#6f7a88;font-size:13px;margin-top:40px}
+  @media(max-width:560px){.dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+
+  <h1>Reachability Guard</h1>
+  <p class="lead">Finds the cloud access paths that shouldn't exist — the ones that only
+    emerge when individually-correct Terraform, IAM &amp; Kubernetes rules combine
+    (the Capital-One class of breach that single-file scanners miss).</p>
+
+  <div class="panel cta" id="access">
+    <h2 style="margin-top:0">1 · Request an access key</h2>
+    <p>Access is invite-only during testing. Each tester gets a unique key tied to an
+      expiry. The tool won't run without one.</p>
+    <a class="btn" href="https://github.com/Mplus-ai/reachability-guard/issues/new?title=Access+request&amp;body=Name%3A%0ACompany%3A%0AStack+(AWS%2FK8s%3F)%3A%0AContact+email%3A">Request a key →</a>
+    <p class="note">You'll get back a key string that looks like <code>eyJ0aWQi….AbC…</code>.</p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">2 · Download the binary for your machine</h2>
+    <p class="muted" style="font-size:14px">Not sure? Run <code>uname -sm</code> (Mac/Linux). Apple Silicon = arm64.</p>
+    <div class="dl">
+      <a href="https://github.com/Mplus-ai/reachability-guard/releases/download/v0.1.0/reachability-guard-0.1.0-darwin-arm64">macOS · Apple Silicon<span class="plat">darwin-arm64</span></a>
+      <a href="https://github.com/Mplus-ai/reachability-guard/releases/download/v0.1.0/reachability-guard-0.1.0-darwin-amd64">macOS · Intel<span class="plat">darwin-amd64</span></a>
+      <a href="https://github.com/Mplus-ai/reachability-guard/releases/download/v0.1.0/reachability-guard-0.1.0-linux-amd64">Linux · x86-64<span class="plat">linux-amd64</span></a>
+      <a href="https://github.com/Mplus-ai/reachability-guard/releases/download/v0.1.0/reachability-guard-0.1.0-linux-arm64">Linux · ARM<span class="plat">linux-arm64</span></a>
+      <a href="https://github.com/Mplus-ai/reachability-guard/releases/download/v0.1.0/reachability-guard-0.1.0-windows-amd64.exe">Windows · x86-64<span class="plat">windows-amd64</span></a>
+    </div>
+    <p class="note">macOS may quarantine an unsigned binary. Clear it once:
+      <br><code>xattr -d com.apple.quarantine ./reachability-guard-*</code>
+      &nbsp;then <code>chmod +x ./reachability-guard-*</code></p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">3 · Run it — everything stays on your machine</h2>
+    <p>It only <strong>parses</strong> your files. It never runs Terraform and never
+      contacts a cloud account. Nothing is uploaded.</p>
+
+    <div class="step"><div class="num">A</div><div>
+      <strong>Web app (easiest)</strong> — then open <a href="http://localhost:8080">http://localhost:8080</a>
+      and drag in a <code>.zip</code> of your infra:
+      <pre>export IRG_LICENSE=&lt;your key&gt;
+./reachability-guard-0.1.0-darwin-arm64 --serve :8080</pre>
+    </div></div>
+
+    <div class="step"><div class="num">B</div><div>
+      <strong>Command line</strong> — point it at your files and get fix suggestions:
+      <pre>./reachability-guard-0.1.0-darwin-arm64 \
+  --license &lt;your key&gt; \
+  --terraform ./infra --iam ./iam --k8s ./manifests --fix</pre>
+    </div></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">What it looks for</h2>
+    <p class="muted">Cross-plane reachability: public-internet → compute → IAM role → data
+      (the Capital One pattern), IRSA identity-plane bypass, cross-account role chains,
+      over-broad CI/OIDC trust, tenant isolation, KMS/secret exposure — each reported as a
+      hop-by-hop path with the exact file and a suggested fix. Works on AWS + Kubernetes,
+      with GCP IAM support.</p>
+  </div>
+
+  <p class="note">Your access key identifies you and expires. Please don't share the binary
+    or key outside your team during testing.</p>
+
+  <footer>Reachability Guard · invite-only preview · parsing-only, no data leaves your machine.</footer>
+</div></body></html>
